@@ -1,0 +1,41 @@
+SMART MESS — COMPLETE PROJECT FOLDER MANIFEST
+Project: A Low-Cost Food-Waste Measurement and Reduction System for Campus Dining
+Team: Payas Rai (S26CSEU3269) | Mohit Thakral (S26CSEU2920)
+
+Folder structure and files:
+00_START_HERE/PROJECT_STATUS_AND_SUBMISSION_CHECKLIST.md
+00_START_HERE/README.md
+01_Planning_and_Problem_Identification/Milestone_1_Campus_Food_Waste_Proposal.pdf
+01_Planning_and_Problem_Identification/Planning_Rationale_and_Gap_Analysis.md
+01_Planning_and_Problem_Identification/Problem_Stakeholders_and_SDGS.md
+02_Design_and_Architecture/Design_Description_and_Decisions.md
+02_Design_and_Architecture/Smart_Mess_Project_Design_Documentation.pdf
+02_Design_and_Architecture/Smart_Mess_System_Architecture.pdf
+03_Development_and_Source_Code/DEVELOPMENT_LOG.md
+03_Development_and_Source_Code/reports/Smart_Mess_Technical_Report.pdf
+03_Development_and_Source_Code/web_app/README.md
+03_Development_and_Source_Code/web_app/index.html
+04_Testing_and_Demonstration/MANUAL_TEST_CHECKLIST.md
+04_Testing_and_Demonstration/TEST_PLAN.md
+04_Testing_and_Demonstration/evidence/README.md
+05_Results_and_Discussion/Prototype_Results_and_Limitations.md
+06_Conclusion_and_Future_Work/Conclusion_and_Future_Work.md
+06_Conclusion_and_Future_Work/Final_Project_Report_Draft.md
+07_Presentation_and_Demo/120_Second_Demo_Script.md
+07_Presentation_and_Demo/Presentation_and_Video_Status.md
+07_Presentation_and_Demo/Smart_Mess_Project_Overview.pptx
+08_Data_and_Appendices/DATA_DICTIONARY.md
+08_Data_and_Appendices/PROPOSED_FIELD_MEASUREMENT_PROTOCOL.md
+08_Data_and_Appendices/STAKEHOLDER_FEEDBACK_LOG_TEMPLATE.md
+08_Data_and_Appendices/illustrative_demo_dataset.csv
+09_Team_and_Project_Management/CONTRIBUTION_LOG_TEMPLATE.csv
+09_Team_and_Project_Management/INITIAL_TEAM_RESPONSIBILITIES.md
+09_Team_and_Project_Management/MEETING_AND_DECISION_LOG_TEMPLATE.md
+10_References_and_Course_Material/Identifying_Problem_Mapping_Solution_Course_Deck.pptx
+10_References_and_Course_Material/REFERENCES.md
+10_References_and_Course_Material/Technology_and_Sustainability_Mini_Project_Guidelines.pdf
+PROJECT_OVERVIEW.md
+00_START_HERE/FILE_MANIFEST.txt
+
+Status note: The web app is a software demonstration. Sensor hardware, live transmission, real campus measurements, and a real-world impact evaluation are not yet implemented. The CSV is illustrative sample data. Testing templates contain checks to be run and documented by the team.
+Evidence note: Add actual screen recordings, screenshots, signed/dated observation records, and real test outcomes only after collecting them.
