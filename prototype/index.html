@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Smart Mess — Food Waste Dashboard</title>
+<style>
+:root{font-family:Inter,system-ui,-apple-system,Segoe UI,sans-serif;color:#193126;background:#f5f7f3;--green:#174c35;--muted:#6d7d72;--line:#e2e9e2}
+*{box-sizing:border-box}body{margin:0}header{background:#103323;color:#fff;padding:25px max(22px,calc((100vw - 1160px)/2));display:flex;justify-content:space-between;align-items:center;gap:18px}header small{color:#b9d3c1;letter-spacing:.12em;text-transform:uppercase}h1{margin:4px 0;font-size:25px}header p{margin:0;color:#c9d9cd;font-size:13px}.tag{background:#365c44;border:1px solid #69816f;border-radius:99px;padding:8px 12px;font-size:11px;white-space:nowrap}
+main{max-width:1160px;margin:28px auto;padding:0 20px}.notice{background:#fff7e8;border:1px solid #ecd9ae;border-radius:12px;padding:13px 16px;color:#785b27;font-size:12px;line-height:1.5;margin-bottom:18px}.grid{display:grid;gap:15px}.kpis{grid-template-columns:repeat(4,1fr)}.card{background:white;border:1px solid var(--line);border-radius:15px;padding:18px;box-shadow:0 8px 24px #173b2608}.label{font-size:11px;color:var(--muted);font-weight:650}.value{font-size:27px;font-weight:800;margin:8px 0 2px}.sub{color:#87958a;font-size:10px}.cols{grid-template-columns:1.25fr .9fr;margin-top:15px}.card h2{font-size:15px;margin:0 0 14px}.bars{display:grid;gap:14px}.bar-label{display:flex;justify-content:space-between;font-size:12px;margin-bottom:6px}.track{height:9px;background:#edf2ed;border-radius:9px;overflow:hidden}.fill{height:100%;background:#41845a;border-radius:9px}.form{display:grid;grid-template-columns:repeat(5,1fr);gap:9px;margin-top:10px}.form input,.form select{width:100%;padding:10px;border:1px solid var(--line);border-radius:8px;background:#fff;color:#193126}.button{border:0;border-radius:8px;padding:10px 13px;background:var(--green);color:white;font-weight:700;cursor:pointer}.button.secondary{background:#eaf1eb;color:#28553b}.actions{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 14px}.tablebox{overflow:auto}table{border-collapse:collapse;width:100%;min-width:650px}th,td{text-align:left;border-bottom:1px solid #edf1ed;padding:11px 9px;font-size:12px}th{font-size:10px;color:#78877d;text-transform:uppercase;letter-spacing:.07em}td button{background:none;border:0;color:#a34038;cursor:pointer;font-weight:700}.foot{color:#77857b;font-size:11px;margin:18px 2px 35px}
+@media(max-width:760px){.kpis{grid-template-columns:repeat(2,1fr)}.cols{grid-template-columns:1fr}.form{grid-template-columns:repeat(2,1fr)}header{align-items:flex-start;flex-direction:column}.tag{white-space:normal}}@media(max-width:420px){.form{grid-template-columns:1fr}.value{font-size:23px}}
+</style>
+</head>
+<body>
+<header><div><small>SDG 12 · Responsible Consumption</small><h1>Smart Mess</h1><p>Campus food-waste measurement & review prototype</p></div><div class="tag">DEMO · illustrative data</div></header>
+<main>
+<div class="notice"><b>Data integrity note:</b> Preloaded entries are illustrative examples, not measurements from Bennett University. This browser demo is not connected to physical sensors, a remote database or a campus deployment.</div>
+<section class="grid kpis">
+<div class="card"><div class="label">Total recorded waste</div><div class="value" id="total">—</div><div class="sub">Sum of current local records</div></div>
+<div class="card"><div class="label">Records</div><div class="value" id="count">—</div><div class="sub">Current browser dataset</div></div>
+<div class="card"><div class="label">Average per record</div><div class="value" id="average">—</div><div class="sub">Not normalised by diners</div></div>
+<div class="card"><div class="label">Highest meal total</div><div class="value" id="topMeal">—</div><div class="sub">Descriptive comparison only</div></div>
+</section>
+<section class="grid cols">
+<div class="card"><h2>Waste by meal period</h2><div class="bars" id="mealBars"></div></div>
+<div class="card"><h2>Add a waste record</h2>
+<form id="recordForm">
+<div class="form">
+<input id="date" type="date" required aria-label="Date">
+<input id="time" type="time" required aria-label="Time">
+<select id="meal" aria-label="Meal"><option>Breakfast</option><option>Lunch</option><option>Snacks</option><option>Dinner</option></select>
+<input id="weight" type="number" step=".01" min=".01" placeholder="Weight (kg)" required aria-label="Weight in kilograms">
+<select id="source" aria-label="Source"><option>Manual entry</option><option>Simulated reading</option></select>
+</div>
+<div class="actions"><button class="button" type="submit">Add record</button><button class="button secondary" type="button" id="export">Export CSV</button><button class="button secondary" type="button" id="reset">Reset samples</button></div>
+</form><p class="sub">Entries are saved only in localStorage on this browser and device.</p>
+</div>
+</section>
+<section class="card" style="margin-top:15px"><h2>Waste records</h2>
+<div class="actions"><select id="filter" aria-label="Filter by meal" style="padding:9px;border:1px solid var(--line);border-radius:8px"><option value="All">All meals</option><option>Breakfast</option><option>Lunch</option><option>Snacks</option><option>Dinner</option></select><span class="sub" id="shown" style="align-self:center"></span></div>
+<div class="tablebox"><table><thead><tr><th>Date</th><th>Time</th><th>Meal</th><th>Weight (kg)</th><th>Source</th><th>Action</th></tr></thead><tbody id="rows"></tbody></table></div>
+</section>
+<p class="foot">Smart Mess · Standalone prototype · Values shown here are illustrative until replaced with verified field measurements.</p>
+</main>
+<script>
+(function(){
+const key='smart-mess-demo-v1';
+const sample=[
+{id:1,date:'2026-11-24',time:'09:15',meal:'Breakfast',weight:3.2,source:'Illustrative sample'},
+{id:2,date:'2026-11-24',time:'13:20',meal:'Lunch',weight:7.8,source:'Illustrative sample'},
+{id:3,date:'2026-11-24',time:'17:40',meal:'Snacks',weight:1.6,source:'Illustrative sample'},
+{id:4,date:'2026-11-24',time:'21:10',meal:'Dinner',weight:5.4,source:'Illustrative sample'},
+{id:5,date:'2026-11-25',time:'09:10',meal:'Breakfast',weight:2.9,source:'Illustrative sample'},
+{id:6,date:'2026-11-25',time:'13:15',meal:'Lunch',weight:8.1,source:'Illustrative sample'},
+{id:7,date:'2026-11-25',time:'17:35',meal:'Snacks',weight:1.8,source:'Illustrative sample'},
+{id:8,date:'2026-11-25',time:'21:05',meal:'Dinner',weight:5.1,source:'Illustrative sample'}
+];
+let records;
+try{records=JSON.parse(localStorage.getItem(key))||sample.map(x=>({...x}))}catch(e){records=sample.map(x=>({...x}))}
+const $=id=>document.getElementById(id);
+const fmt=n=>Number(n).toFixed(2);
+const sum=a=>a.reduce((v,r)=>v+Number(r.weight),0);
+function save(){try{localStorage.setItem(key,JSON.stringify(records))}catch(e){alert('Local storage is unavailable; changes may not persist after refresh.')}}
+function render(){
+const total=sum(records),meals=['Breakfast','Lunch','Snacks','Dinner'],groups=meals.map(m=>({meal:m,total:sum(records.filter(r=>r.meal===m))}));
+$('total').textContent=fmt(total)+' kg';$('count').textContent=records.length;$('average').textContent=fmt(records.length?total/records.length:0)+' kg';
+const top=groups.slice().sort((a,b)=>b.total-a.total)[0];$('topMeal').textContent=top&&top.total?top.meal:'—';
+const max=Math.max(...groups.map(g=>g.total),1);
+$('mealBars').innerHTML=groups.map(g=>'<div><div class="bar-label"><b>'+g.meal+'</b><span>'+fmt(g.total)+' kg</span></div><div class="track"><div class="fill" style="width:'+(g.total/max*100)+'%"></div></div></div>').join('');
+const filter=$('filter').value,shown=records.filter(r=>filter==='All'||r.meal===filter).sort((a,b)=>(b.date+b.time).localeCompare(a.date+a.time));
+$('shown').textContent=shown.length+' record(s)';
+$('rows').innerHTML=shown.length?shown.map(r=>'<tr><td>'+r.date+'</td><td>'+r.time+'</td><td>'+r.meal+'</td><td>'+fmt(r.weight)+'</td><td>'+r.source+'</td><td><button data-delete="'+r.id+'">Delete</button></td></tr>').join(''):'<tr><td colspan="6">No records for this filter.</td></tr>';
+}
+$('recordForm').addEventListener('submit',e=>{
+e.preventDefault();const weight=Number($('weight').value);
+if(!Number.isFinite(weight)||weight<=0){alert('Enter a weight greater than zero.');return}
+records.push({id:Date.now(),date:$('date').value,time:$('time').value,meal:$('meal').value,weight,source:$('source').value});
+save();$('weight').value='';render();
+});
+$('rows').addEventListener('click',e=>{const id=Number(e.target.dataset.delete);if(!id)return;records=records.filter(r=>r.id!==id);save();render()});
+$('filter').addEventListener('change',render);
+$('reset').addEventListener('click',()=>{if(!confirm('Restore the illustrative sample records and remove local additions?'))return;records=sample.map(x=>({...x}));save();render()});
+$('export').addEventListener('click',()=>{
+const header=['ID','Date','Time','Meal','Weight (kg)','Source'],lines=[header].concat(records.map(r=>[r.id,r.date,r.time,r.meal,fmt(r.weight),r.source]));
+const csv=lines.map(row=>row.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(',')).join('\r\n');
+const url=URL.createObjectURL(new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8'})),a=document.createElement('a');a.href=url;a.download='smart-mess-records.csv';a.click();URL.revokeObjectURL(url);
+});
+const now=new Date();$('date').value=now.toISOString().slice(0,10);$('time').value=now.toTimeString().slice(0,5);render();
+})();
+</script>
+</body></html>

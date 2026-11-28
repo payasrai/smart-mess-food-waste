@@ -1,24 +1,34 @@
 # Smart Mess — Campus Food-Waste Measurement & Reduction
 
-A low-cost smart mess prototype for measuring, monitoring, and analysing food waste in campus dining. The browser-based prototype includes a dashboard, waste-record management, meal-wise analytics, insights, and CSV reporting, with a roadmap for future IoT sensor integration.
+A low-cost, browser-based prototype to record, monitor and analyse food waste in campus dining. The project is aligned with **UN SDG 12: Responsible Consumption and Production**.
 
-## Project status
+## What is in this repository
 
-This repository contains a working standalone browser prototype with illustrative sample data, simulated readings, and manual record entry. It has **not** been connected to physical sensors, a remote backend, or a live campus deployment. Sample data are illustrative and must not be represented as real Bennett University measurements.
+- **Runnable demo:** open `prototype/index.html` in a modern browser.
+- **Project overview:** problem framing, objectives, scope and stakeholder context in `docs/PROJECT_OVERVIEW.md`.
+- **System design:** proposed measurement flow and software/hardware boundary in `docs/ARCHITECTURE.md`.
+- **Testing guide:** manual checks for the browser demo in `docs/TEST_PLAN.md`.
+- **Results and limitations:** clear distinction between a software prototype and a real campus deployment in `docs/RESULTS_AND_LIMITATIONS.md`.
+- **Future work:** staged path to calibration, sensor integration and a campus pilot in `docs/FUTURE_WORK.md`.
+- **Illustrative data:** `data/illustrative_demo_dataset.csv`.
 
-## Run locally
+## Run the prototype
 
-Open `Smart_Mess_Complete_Project/03_Development_and_Source_Code/web_app/index.html` in a modern browser. See that folder's README for details.
+1. Clone or download this repository.
+2. Open `prototype/index.html` in Chrome, Edge, Firefox or Safari.
+3. Add, filter and delete local waste records, inspect the dashboard, and export the current records as CSV.
 
-## Documentation
+No build tools, package installation, server or API key are required. The demo stores entries in the current browser using localStorage.
 
-Start with `Smart_Mess_Complete_Project/00_START_HERE/README.md`, then review the project overview, design, development log, test plan, limitations, and future work in their respective folders.
+## Important status and data note
+
+This is a **software prototype**. Its preloaded data are explicitly illustrative and are not measurements from Bennett University. Simulated entries are not live sensor readings. The current repository does not claim physical load-cell/HX711/ESP32 integration, live telemetry, a remote backend, stakeholder interviews, a completed campus pilot, or measured waste reduction/carbon savings.
 
 ## Team
 
 - Payas Rai — S26CSEU3269 — Batch 111
 - Mohit Thakral — S26CSEU2920 — Batch 106
 
-## Academic integrity note
+## Academic integrity
 
-Only completed work is described as completed. Physical hardware integration, campus field measurements, stakeholder feedback, and real-world impact evaluation remain future work unless documented with genuine evidence.
+Record only genuine implementation, testing, field observations and feedback as completed. Use the testing guide to record checks actually performed by the team.
